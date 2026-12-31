@@ -1,19 +1,30 @@
-n = int(input())
-isPrime = True
+a, b = map(int, input().split())
 
-if n <= 1:
-    isPrime = False
-else:
+found_prime = False
+
+for num in range(a, b + 1):
+
+    if num < 2:
+        continue
+
+    is_prime = True
     i = 2
 
-    while i * i <= n:
-       if n % i == 0:
-          isPrime = False
-          break
+    while i * i <= num:
+        if num % i == 0:
+            is_prime = False
+            break
 
-       i += 1
+        i += 1
 
-if isPrime:
-    print("Prime")
+    if is_prime:
+        if found_prime:
+            print(" ", end="")
+
+        print(num, end="")
+        found_prime = True
+
+if not found_prime:
+    print(-1)
 else:
-    print("Not Prime")
+    print()
