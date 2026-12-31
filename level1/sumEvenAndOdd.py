@@ -1,15 +1,16 @@
-num = int(input("Enter an number: "))
+num = int(input())
+
 sumEven = 0
 sumOdd = 0
-b = num
 
-while b > 0:
-    dig = b % 10
+while num > 0:
+    dig = num % 10
+
     if dig % 2 == 0:
         sumEven += dig
     else:
         sumOdd += dig
-    b = b // 10
 
-print(f"Sum of even {sumEven}")
-print(f"Sum of odd {sumOdd}")
+    num = num // 10
+
+print(sumEven, sumOdd)
